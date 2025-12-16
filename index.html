@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>BodyCare AI - Personalized Skincare Recommendation</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+    
+    * {
+      box-sizing: border-box;
+    }
+    body, html {
+      margin: 0; padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+      color: #333;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-size: cover;
+      background-position: center;
+    }
+    .container {
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+      width: 90vw;
+      max-width: 600px;
+      height: 90vh;
+      overflow-y: auto;
+      padding: 30px 40px;
+      position: relative;
+    }
+    h1, h2 {
+      text-align: center;
+      color: #ff6f61;
+      margin-bottom: 25px;
+      font-weight: 600;
+      text-shadow: 1px 1px 2px #ff9a85;
+    }
+    p {
+      font-size: 1.1rem;
+      line-height: 1.5;
+      text-align: center;
+      margin-bottom: 35px;
+      color: #444;
+    }
+    button, .btn {
+      background: #ff6f61;
+      border: none;
+      color: white;
+      font-weight: 600;
+      font-size: 1.25rem;
+      padding: 14px 25px;
+      border-radius: 12px;
+      width: 100%;
+      margin: 12px 0;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      box-shadow: 0 6px 15px rgba(255,111,97,0.4);
+    }
+    button:hover, .btn:hover {
+      background: #ff3e28;
+      box-shadow: 0 8px 20px rgba(255,62,40,0.6);
+    }
+    .btn-outline {
+      background: white;
+      color: #ff6f61;
+      border: 2px solid #ff6f61;
+      box-shadow: none;
+      width: auto;
+      padding: 10px 22px;
+      font-size: 1rem;
+      margin: 12px 8px 0 0;
+    }
+    .btn-outline:hover {
+      background: #ff6f61;
+      color: white;
+      box-shadow: 0 6px 15px rgba(255,111,97,0.4);
+    }
+    .hidden {
+      display: none;
+    }
+    label {
+      font-weight: 600;
+      color: #ff6f61;
+      display: block;
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+    input[type="text"], input[type="password"], input[type="number"], select {
+      width: 100%;
+      padding: 14px 15px;
+      border: 2px solid #ffb7a5;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      margin-bottom: 22px;
+      transition: border-color 0.3s ease;
+    }
+    input[type="text"]:focus, input[type="password"]:focus, input[type="number"]:focus, select:focus {
+      border-color: #ff6f61;
+      outline: none;
+      box-shadow: 0 0 8px #ff6f61aa;
+    }
+    .checkbox-group {
+      margin-bottom: 25px;
+    }
+    .checkbox-group label {
+      display: flex;
+      align-items: center;
+      font-weight: 500;
+      font-size: 1rem;
+      margin-bottom: 10px;
+      color: #666;
+    }
+    .checkbox-group input[type="checkbox"] {
+      margin-right: 10px;
+      transform: scale(1.2);
+      cursor: pointer;
+    }
+    ul.instructions {
+      margin-left: 17px;
+      color: #555;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+    ul.instructions li {
+      margin-bottom: 12px;
+    }
+    .links {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+    #results {
+      margin-top: 20px;
+    }
+    .product {
+      background: #ffefea;
+      border-left: 5px solid #ff6f61;
+      padding: 18px 22px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      color: #772b1a;
+      font-weight: 600;
+    }
+    .alert {
+      background: #fff3cd;
+      border-left: 5px solid #ffb953;
+      color: #856404;
+      padding: 15px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      font-weight: 600;
+      font-size: 1.05rem;
+    }
+    .center {
+      text-align: center;
+    }
+    .error-msg {
+      color: #d93025;
+      font-weight: 600;
+      margin: -15px 0 15px 0;
+      font-size: 0.95rem;
+    }
+    /* Responsive */
+    @media (max-width: 480px) {
+      .container {
+        padding: 25px 20px;
+        height: 100vh;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      h1, h2 {
+        font-size: 1.6rem;
+      }
+      button, .btn {
+        font-size: 1.1rem;
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" role="main">
+    <!-- PAGE 1: Intro -->
+    <section id="page1" aria-label="Welcome page">
+      <h1>BodyCare AI</h1>
+      <p>
+        Personalized, safe, and smart skincare product recommendations.<br>
+        Find the perfect products for your <strong>age</strong>, <strong>skin type</strong>, and <strong>skin tone</strong> with allergy safety.
+      </p>
+      <div class="center">
+        <button class="btn" onclick="showPage(2)">Get Started</button>
+      </div>
+    </section>
+
+    <!-- PAGE 2: Login -->
+    <section id="page2" class="hidden" aria-label="User login page">
+      <h2>Login to Your Account</h2>
+      <form onsubmit="login(event)" aria-describedby="login-error" novalidate>
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" autocomplete="username" required aria-required="true" />
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" autocomplete="current-password" required aria-required="true" />
+        <button class="btn" type="submit">Login</button>
+      </form>
+      <div id="login-error" role="alert" class="error-msg hidden">Invalid login. Try again!</div>
+      <div class="links">
+        <button class="btn-outline" onclick="showPage(3)">Forgot Password?</button>
+        <button class="btn-outline" onclick="showPage(7)">Create an Account</button>
+        <button class="btn-outline" onclick="showPage(1)">Back</button>
+      </div>
+    </section>
+
+    <!-- PAGE 7: Signup -->
+    <section id="page7" class="hidden" aria-label="User sign up page">
+      <h2>Create a New Account</h2>
+      <form onsubmit="signup(event)" aria-describedby="signup-error" novalidate>
+        <label for="newUsername">Username</label>
+        <input type="text" id="newUsername" name="newUsername" autocomplete="username" required aria-required="true" />
+        <label for="newPassword">Password</label>
+        <input type="password" id="newPassword" name="newPassword" autocomplete="new-password" required aria-required="true" minlength="6" />
+        <label for="confirmPassword">Confirm Password</label>
+        <input type="password" id="confirmPassword" name="confirmPassword" required aria-required="true" minlength="6" />
+        <button class="btn" type="submit">Sign Up</button>
+      </form>
+      <div id="signup-error" role="alert" class="error-msg hidden"></div>
+      <div class="links">
+        <button class="btn-outline" onclick="showPage(2)">Back to Login</button>
+      </div>
+    </section>
+
+    <!-- PAGE 3: Instructions -->
+    <section id="page3" class="hidden" aria-label="Instructions">
+      <h2>How to Use</h2>
+      <ul class="instructions">
+        <li>Complete your skin profile for personalized recommendations.</li>
+        <li>Wash your face before applying any new product.</li>
+        <li>Wait at least <strong>15 minutes</strong> after washing before testing products for allergies.</li>
+        <li>Patch test recommended products especially if you have sensitive skin.</li>
+        <li>Fill your profile carefully and click <em>Show Recommendations</em> to explore tailored products.</li>
+      </ul>
+      <div class="links">
+        <button class="btn-outline" onclick="showPage(2)">Back</button>
+        <button class="btn" onclick="showPage(4)">Proceed to Profile</button>
+      </div>
+    </section>
+
+    <!-- PAGE 4: Profile Input -->
+    <section id="page4" class="hidden" aria-label="User skin profile input">
+      <h2>Your Skin Profile</h2>
+      <form id="profileForm" onsubmit="profileSubmit(event)" novalidate>
+        <label for="age">Age *</label>
+        <input type="number" id="age" name="age" min="13" max="99" required aria-required="true">
+        
+        <label for="skinType">Skin Type *</label>
+        <select id="skinType" name="skinType" required aria-required="true">
+          <option value="" disabled selected>Select your skin type</option>
+          <option value="oily">Oily</option>
+          <option value="dry">Dry</option>
+          <option value="combination">Combination</option>
+          <option value="normal">Normal</option>
+          <option value="sensitive">Sensitive</option>
+        </select>
+        
+        <label for="skinTone">Skin Tone *</label>
+        <select id="skinTone" name="skinTone" required aria-required="true">
+          <option value="" disabled selected>Select your skin tone</option>
+          <option value="fair">Fair</option>
+          <option value="medium">Medium</option>
+          <option value="olive">Olive</option>
+          <option value="tan">Tan</option>
+          <option value="dark">Dark</option>
+        </select>
+
+        <fieldset class="checkbox-group" aria-describedby="allergy-help">
+          <legend>Allergies / Sensitivities</legend>
+          <label><input type="checkbox" value="fragrance" name="allergies"> Fragrance</label>
+          <label><input type="checkbox" value="parabens" name="allergies"> Parabens</label>
+          <label><input type="checkbox" value="sulfates" name="allergies"> Sulfates</label>
+          <small id="allergy-help">Select any allergies if you want to avoid those ingredients.</small>
+        </fieldset>
+
+        <label for="preference">Product Preference</label>
+        <select id="preference" name="preference">
+          <option value="any" selected>No Preference</option>
+          <option value="natural">Natural</option>
+          <option value="ayurvedic">Ayurvedic</option>
+          <option value="chemical">Chemical-based</option>
+        </select>
+
+        <button class="btn" type="submit">Show Recommendations</button>
+      </form>
+      <div class="links">
+        <button class="btn-outline" onclick="showPage(3)">Back</button>
+      </div>
+    </section>
+
+    <!-- PAGE 5: Recommendations -->
+    <section id="page5" class="hidden" aria-label="Recommended products">
+      <h2>Recommended Products</h2>
+      <div id="results" role="region" aria-live="polite"></div>
+      <div class="links">
+        <button class="btn-outline" onclick="showPage(4)">Back</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Page switcher
+    function showPage(page) {
+      for (let i = 1; i <= 7; i++) {
+        const el = document.getElementById('page' + i);
+        if(el) el.className = (i === page ? '' : 'hidden');
+      }
+      // Clear error messages on page show
+      if(page === 2) {
+        document.getElementById('login-error').classList.add('hidden');
+      }
+      if(page === 7) {
+        document.getElementById('signup-error').classList.add('hidden');
+      }
+    }
+
+    // Basic simulated login with non-empty check
+    function login(event) {
+      event.preventDefault();
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+      if(username && password) {
+        document.getElementById('login-error').classList.add('hidden');
+        showPage(3);
+      } else {
+        document.getElementById('login-error').classList.remove('hidden');
+      }
+    }
+
+    // Signup form validation and change to login page
+    function signup(event) {
+      event.preventDefault();
+      const username = document.getElementById('newUsername').value.trim();
+      const password = document.getElementById('newPassword').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      const errorDiv = document.getElementById('signup-error');
+
+      if(!username || !password || !confirmPassword) {
+        errorDiv.textContent = 'All fields are required.';
+        errorDiv.classList.remove('hidden');
+        return;
+      }
+      if(password.length < 6) {
+        errorDiv.textContent = 'Password should be at least 6 characters long.';
+        errorDiv.classList.remove('hidden');
+        return;
+      }
+      if(password !== confirmPassword) {
+        errorDiv.textContent = 'Passwords do not match.';
+        errorDiv.classList.remove('hidden');
+        return;
+      }
+      // Simulate success (in real app register backend call here)
+      errorDiv.classList.add('hidden');
+      alert('Account created successfully! Please login.');
+      showPage(2);
+    }
+
+    // Sample product list
+    const products = [
+      {name:"Soothing Aloe Cream", brand:"GentleSkin", type:"natural", suitable_for:["dry","sensitive","normal"], safety_score:9.1, ingredients:"Aloe Vera; Glycerin; Vitamin E"},
+      {name:"Oil Control Face Wash", brand:"ClearCare", type:"chemical", suitable_for:["oily","combination"], safety_score:6.5, ingredients:"Water; Salicylic Acid; Sulfates"},
+      {name:"Herbal Neem Soap", brand:"AyurCare", type:"ayurvedic", suitable_for:["oily","combination"], safety_score:8.7, ingredients:"Neem; Coconut Oil; Turmeric"},
+      {name:"Glow Serum", brand:"ShinePro", type:"chemical", suitable_for:["normal","dry"], safety_score:6.8, ingredients:"Vitamin C; Niacinamide; Alcohol"}
+    ];
+
+    // Show product recommendations based on profile input
+    function profileSubmit(event) {
+      event.preventDefault();
+
+      let age = +document.getElementById('age').value;
+      let skinType = document.getElementById('skinType').value;
+      let skinTone = document.getElementById('skinTone').value;
+      let allergies = Array.from(document.querySelectorAll('#page4 input[name="allergies"]:checked')).map(cb => cb.value);
+      let preference = document.getElementById('preference').value;
+
+      let matched = products.filter(product => {
+        if (!product.suitable_for.includes(skinType)) return false;
+        if (preference !== 'any' && product.type !== preference) return false;
+        let productIngredients = product.ingredients.toLowerCase().split(';').map(i => i.trim());
+        let hasAllergen = allergies.some(allergy => productIngredients.includes(allergy.toLowerCase()));
+        if (hasAllergen) return false;
+        return true;
+      });
+
+      let resultsDiv = document.getElementById('results');
+      if (matched.length === 0) {
+        resultsDiv.innerHTML = `<div class="alert">No perfect matches found. Try changing your preferences or allergies.</div>`;
+      } else {
+        resultsDiv.innerHTML = matched.map(p => `
+          <div class="product" tabindex="0">
+            <strong>${p.name}</strong><br>
+            Brand: ${p.brand}<br>
+            Type: ${p.type}<br>
+            Suitable for: <i>${p.suitable_for.join(', ')}</i><br>
+            Safety Score: ${p.safety_score}/10<br>
+            Ingredients: ${p.ingredients}
+          </div>
+        `).join('');
+      }
+
+      showPage(5);
+    }
+
+    showPage(1);
+  </script>
+</body>
+</html>
